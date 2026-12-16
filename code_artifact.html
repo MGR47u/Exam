@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>امتحان المحاسبة الضريبية - الجزء الثاني</title>
+  <!-- خط القاهرة (Cairo) لوضوح مثالي للنصوص والأرقام العربية على الهواتف -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    /* ضمان تنسيق الأرقام والعملات بوضوح في اتجاه RTL */
+    .num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+    /* تخصيص شريط التمرير لخريطة الأسئلة */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 select-none">
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          ض
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">المحاسبة الضريبية (ج٢)</h1>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 font-semibold">المهن الحرة • الثروة العقارية • تحديد الوعاء</p>
+        </div>
+      </div>
+
+      <!-- مؤشر التقدم والمؤقت أثناء الامتحان -->
+      <div id="exam-header-controls" class="hidden items-center gap-2">
+        <span id="timer-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold num">00:00</span>
+        <button id="open-nav-btn" type="button" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-bold flex items-center gap-1 transition">
+          <span id="nav-counter">1 / 40</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التقدم البصري -->
+    <div id="progress-bar-container" class="hidden w-full h-1.5 bg-slate-100">
+      <div id="progress-bar-fill" class="h-full bg-brand-600 transition-all duration-300" style="width: 2.5%;"></div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 1. شاشة البداية (Start Screen) -->
+    <section id="start-screen" class="animate-fade-in bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 my-auto">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold mb-3">
+          المراجعة النهائية • المذكرات (١١، ١٢، ١٣)
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+          الامتحان الشامل في المحاسبة الضريبية
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          اختبار تفاعلي مكون من <span class="font-bold text-slate-900">٤٠ سؤال اختيار من متعدد</span> يغطي جميع قواعد وتمارين الجزء الثاني.
+        </p>
+      </div>
+
+      <!-- بطاقات معلومات سريعة -->
+      <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+          <div class="text-lg font-extrabold text-brand-600">٤٠</div>
+          <div class="text-[11px] font-semibold text-slate-500">سؤال شامل</div>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+          <div class="text-lg font-extrabold text-emerald-600">٤٠</div>
+          <div class="text-[11px] font-semibold text-slate-500">درجة نهائية</div>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+          <div class="text-lg font-extrabold text-amber-600">فوري</div>
+          <div class="text-[11px] font-semibold text-slate-500">تصحيح وشرح</div>
+        </div>
+      </div>
+
+      <!-- إدخال اسم الطالب -->
+      <div class="mb-5">
+        <label for="student-name" class="block text-xs font-bold text-slate-700 mb-1.5">اسم الطالب / الممتحن (اختياري)</label>
+        <input id="student-name" type="text" placeholder="اكتب اسمك هنا ليظهر في شهادة النتيجة..." class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm bg-slate-50/50 transition" />
+      </div>
+
+      <!-- اختيار نظام التصحيح -->
+      <div class="mb-6">
+        <label class="block text-xs font-bold text-slate-700 mb-2">نظام التصحيح المفضل:</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" data-mode="instant" class="mode-btn active-mode text-right p-3.5 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition">
+            <div class="font-bold text-sm text-brand-900 flex items-center justify-between">
+              <span>تصحيح فوري لكل سؤال</span>
+              <span class="w-4 h-4 rounded-full bg-brand-600 inline-block"></span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1">تظهر الإجابة الصحيحة والشرح فور اختيارك.</p>
+          </button>
+
+          <button type="button" data-mode="end" class="mode-btn text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+            <div class="font-bold text-sm text-slate-800 flex items-center justify-between">
+              <span>تصحيح في نهاية الامتحان</span>
+              <span class="w-4 h-4 rounded-full border-2 border-slate-300 inline-block"></span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">يحاكي الامتحان الحقيقي وتظهر النتيجة بعد التسليم.</p>
+          </button>
+        </div>
+      </div>
+
+      <button id="start-exam-btn" type="button" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-brand-600/25 transition">
+        ابدأ الامتحان الآن
+      </button>
+    </section>
+
+    <!-- 2. شاشة الأسئلة (Quiz Screen) -->
+    <section id="quiz-screen" class="hidden flex-1 flex flex-col justify-between animate-fade-in">
+      <div>
+        <!-- شارة الموضوع ورقم السؤال -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="question-topic-badge" class="px-3 py-1 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold">
+            المهن غير التجارية
+          </span>
+          <span id="question-number-label" class="text-xs font-extrabold text-slate-500">
+            سؤال ١ من ٤٠
+          </span>
+        </div>
+
+        <!-- بطاقة السؤال -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 mb-4">
+          <h2 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">
+            <!-- نص السؤال هنا -->
+          </h2>
+
+          <!-- قائمة الاختيارات -->
+          <div id="options-container" class="space-y-3">
+            <!-- أزرار الاختيارات هنا -->
+          </div>
+
+          <!-- صندوق الشرح الفوري (في وضع التصحيح الفوري) -->
+          <div id="instant-feedback-box" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed">
+            <div id="feedback-title" class="font-extrabold mb-1"></div>
+            <p id="feedback-explanation" class="text-slate-700 text-xs sm:text-sm"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار التنقل السفلية المريحة للإبهام على الموبايل -->
+      <div class="sticky bottom-0 bg-slate-100/95 backdrop-blur pt-2 pb-3 flex items-center gap-3">
+        <button id="prev-btn" type="button" class="px-5 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40 active:scale-[0.98] transition">
+          السابق
+        </button>
+
+        <button id="next-btn" type="button" class="flex-1 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md shadow-brand-600/20 active:scale-[0.98] transition">
+          السؤال التالي
+        </button>
+
+        <button id="finish-btn" type="button" class="hidden flex-1 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 active:scale-[0.98] transition">
+          تسليم الامتحان
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة النتيجة والمراجعة (Result & Review Screen) -->
+    <section id="result-screen" class="hidden animate-fade-in space-y-5 pb-8">
+      <!-- بطاقة ملخص النتيجة -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 text-center">
+        <div id="result-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-3">
+          تقدير ممتاز
+        </div>
+        <h2 id="result-student-title" class="text-xl font-extrabold text-slate-900 mb-1">
+          نتيجة الامتحان
+        </h2>
+        <p id="result-message" class="text-xs sm:text-sm text-slate-500 mb-5">
+          أداء رائع! استمر في المراجعة بنفس التركيز.
+        </p>
+
+        <!-- الدائرة / النسبة المئوية -->
+        <div class="w-32 h-32 mx-auto rounded-full border-8 border-brand-100 flex flex-col items-center justify-center mb-5 bg-brand-50/40">
+          <div id="score-fraction" class="text-2xl font-extrabold text-brand-700 num">0 / 40</div>
+          <div id="score-percentage" class="text-xs font-bold text-slate-500 num">0%</div>
+        </div>
+
+        <!-- إحصائيات تفصيلية -->
+        <div class="grid grid-cols-3 gap-2.5 text-center mb-6">
+          <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-100">
+            <div id="stat-correct" class="text-lg font-extrabold text-emerald-700 num">0</div>
+            <div class="text-[11px] font-bold text-emerald-800">إجابة صحيحة</div>
+          </div>
+          <div class="bg-rose-50 rounded-2xl p-3 border border-rose-100">
+            <div id="stat-wrong" class="text-lg font-extrabold text-rose-700 num">0</div>
+            <div class="text-[11px] font-bold text-rose-800">إجابة خاطئة</div>
+          </div>
+          <div class="bg-slate-100 rounded-2xl p-3 border border-slate-200">
+            <div id="stat-time" class="text-lg font-extrabold text-slate-700 num">00:00</div>
+            <div class="text-[11px] font-bold text-slate-600">الوقت المستغرق</div>
+          </div>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="retry-btn" type="button" class="flex-1 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition">
+            إعادة الامتحان من البداية
+          </button>
+          <button id="copy-result-btn" type="button" class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+            نسخ النتيجة لمشاركتها
+          </button>
+        </div>
+        <p id="copy-toast" class="hidden text-xs font-bold text-emerald-600 mt-2">تم نسخ النتيجة! يمكنك لصقها في واتساب الآن.</p>
+      </div>
+
+      <!-- فلتر مراجعة الأسئلة -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900">مراجعة الإجابات والشرح</h3>
+          <div class="flex gap-1.5">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold">الكل (40)</button>
+            <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">الأخطاء فقط</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- بطاقات مراجعة الأسئلة -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة خريطة الأسئلة السريعة (Modal Drawer) -->
+  <div id="nav-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[82vh] flex flex-col shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">خريطة الأسئلة (٤٠ سؤال)</h3>
+          <p class="text-xs text-slate-500">اضغط على رقم أي سؤال للانتقال إليه مباشرة</p>
+        </div>
+        <button id="close-nav-btn" type="button" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- مفتاح الألوان -->
+      <div class="flex items-center gap-4 text-[11px] font-bold text-slate-600 py-3">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> السؤال الحالي</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span> تم حله</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> لم يُحل</span>
+      </div>
+
+      <!-- شبكة الأرقام -->
+      <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto py-2">
+        <!-- أزرار الأرقام من 1 إلى 40 -->
+      </div>
+
+      <button id="modal-submit-btn" type="button" class="mt-4 w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
+        إنهاء وتسليم الامتحان
+      </button>
+    </div>
+  </div>
+
+  <!-- مربع تأكيد تسليم الامتحان المخصص (بديل نظيف بدون alert/confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center animate-fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl font-extrabold mb-3">!</div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">تأكيد تسليم الامتحان</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mb-5 leading-relaxed">
+        هل أنت متأكد من رغبتك في إنهاء الامتحان وعرض النتيجة النهائية؟
+      </p>
+      <div class="flex gap-2.5">
+        <button id="cancel-submit-btn" type="button" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm">تراجع</button>
+        <button id="confirm-submit-btn" type="button" class="flex-1 py-3 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm">نعم، سلّم الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // دالة مساعدة لتنسيق الأرقام والعملات بوضوح في RTL
+    function fmt(text) {
+      return text;
+    }
+
+    // مصفوفة الأسئلة الـ 40 الكاملة من المذكرة مع 4 اختيارات دقيقة وشرح مختصر لكل سؤال
+    const questionsData = [
+      {
+        id: 1,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "أي من الحالات التالية تُعد شرطاً لازماً لسريان الضريبة على إيرادات المهن الحرة (غير التجارية) وفقاً لأحكام القانون؟",
+        options: [
+          "مزاولة المهنة بصفة مستقلة وبنية الكسب",
+          "مزاولة المهنة بعقد عمل وتحت إشراف رب العمل",
+          "أن يكون رأس المال هو العنصر الأساسي لتحقيق الإيراد",
+          "أن تُزاول المهنة بشكل عارض لمرة واحدة فقط"
+        ],
+        correctIndex: 0,
+        explanation: "يُشترط لسريان ضريبة المهن غير التجارية: مزاولة المهنة بصفة مستقلة، وأن يكون العمل هو العنصر الأساسي، والمزاولة الفعلية المعتادة بقصد الكسب في مصر."
+      },
+      {
+        id: 2,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا قام مؤلف بتأليف رواية ثقافية ثم باعها لمنتج سينمائي لإنتاج فيلم، فما المعاملة الضريبية لمقابل البيع الذي يحصل عليه المؤلف؟",
+        options: [
+          "يُعفى من الضريبة باعتباره إنتاجاً أدبياً وثقافياً",
+          "يخضع كإيراد مهن غير تجارية",
+          "يخضع لضريبة النشاط التجاري والصناعي",
+          "يخضع لضريبة المرتبات وما في حكمها"
+        ],
+        correctIndex: 1,
+        explanation: "تأليف الرواية الثقافية لا يخضع، أما عند بيعها أو التنازل عنها لمنتج سينمائي لتحويلها إلى فيلم فإن مقابل البيع يخضع لضريبة المهن غير التجارية."
+      },
+      {
+        id: 3,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا ألّف كاتب رواية سينمائية تُقدّر قيمتها السوقية بمبلغ <span class='num'>2,000,000</span> جنيه ولم يقم ببيعها أو التنازل عنها بعد، فما أثر ذلك على الوعاء الضريبي؟",
+        options: [
+          "تُفرض الضريبة على القيمة السوقية التقديرية فوراً",
+          "يخضع نصف القيمة السوقية كإيراد مهن حرة",
+          "لا يدخل أي مبلغ في الوعاء الضريبي",
+          "يخضع لضريبة التصرفات العقارية والمنقولة"
+        ],
+        correctIndex: 2,
+        explanation: "الضريبة في المهن غير التجارية تقوم على الأساس النقدي والتحقق الفعلي؛ وبما أن الرواية لم تُبع بعد ولم يحصل المؤلف على إيراد، فلا يخضع للضريبة."
+      },
+      {
+        id: 4,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "اتفق مؤلف على تأليف رواية سينمائية خلال عامين وحصل على دفعة مقدمة قدرها <span class='num'>2,000,000</span> جنيه، فوفق أي وعاء يُعالج هذا المبلغ؟",
+        options: [
+          "المرتبات وما في حكمها",
+          "النشاط التجاري والصناعي",
+          "الثروة العقارية",
+          "إيرادات المهن غير التجارية"
+        ],
+        correctIndex: 3,
+        explanation: "تُطبّق المهن غير التجارية الأساس النقدي، وبالتالي يخضع المقدم المحصّل فعلاً لضريبة المهن غير التجارية في سنة التحصيل."
+      },
+      {
+        id: 5,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "ما الفرق الجوهري في المعالجة الضريبية بين إيراد محاسب قانوني يعمل في مكتبه الخاص وإيراد محاسب قانوني يعمل بأحد شركات القطاع الخاص؟",
+        options: [
+          "المكتب مهن حرة والشركة مرتبات",
+          "كلاهما يخضع لضريبة المهن غير التجارية",
+          "كلاهما يخضع لضريبة المرتبات وما في حكمها",
+          "المكتب نشاط تجاري والشركة مهن حرة"
+        ],
+        correctIndex: 0,
+        explanation: "عمل المحاسب في مكتبه الخاص يتوافر فيه شرط الاستقلال فيخضع للمهن الحرة، أما عمله موظفاً بشركة فيخضع للمرتبات وما في حكمها لتوافر علاقة التبعية."
+      },
+      {
+        id: 6,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا قام مالك منزل سكني بتأجير حوائط منزله أو سطحه لشركة لإقامة إعلانات أو برج تقوية شبكة، فوفق أي وعاء يُعالج مقابل التأجير؟",
+        options: [
+          "إيرادات الثروة العقارية",
+          "إيرادات المهن غير التجارية",
+          "إيرادات النشاط التجاري والصناعي",
+          "يُعفى نهائياً من الضريبة"
+        ],
+        correctIndex: 1,
+        explanation: "تأجير مالك العقار السكني لحوائط منزله للإعلانات أو سطحه لإقامة برج تقوية يخضع لضريبة المهن غير التجارية باعتباره إيراداً غير خاضع لضريبة أخرى."
+      },
+      {
+        id: 7,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا قام مالك منشأة تجارية أو صناعية خاضعة للضريبة بتأجير حوائط منشأته لإحدى الشركات لعرض إعلاناتها، فما وعاء الضريبة المختص؟",
+        options: [
+          "إيرادات المهن غير التجارية",
+          "إيرادات الثروة العقارية",
+          "النشاط التجاري والصناعي",
+          "المرتبات وما في حكمها"
+        ],
+        correctIndex: 2,
+        explanation: "لأن الحوائط تابعة لمنشأة تجارية أو صناعية خاضعة للضريبة، فإن مقابل تأجيرها يُعد إيراداً فرعياً يتبع النشاط التجاري والصناعي."
+      },
+      {
+        id: 8,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا قام طبيب بتأجير عيادته مجهزة بمعداتها الطبية، فما المعاملة الضريبية لصافي الأرباح الناتجة عن هذا التأجير؟",
+        options: [
+          "تخضع كإيرادات ثروة عقارية",
+          "تُعفى من الضريبة بالكامل",
+          "تخضع كإيرادات نشاط تجاري وصناعي",
+          "تخضع كإيرادات مهن غير تجارية"
+        ],
+        correctIndex: 3,
+        explanation: "تأجير العيادة بمعداتها يُعد استغلالاً لأصل مهني فيخضع للمهن غير التجارية، أما تأجيرها خالية فيخضع للثروة العقارية."
+      },
+      {
+        id: 9,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "إذا باع طبيب طاولة عمليات في عيادته بمبلغ <span class='num'>500,000</span> جنيه وكانت تكلفتها الدفترية <span class='num'>200,000</span> جنيه، وحصل على <span class='num'>300,000</span> جنيه عائد نقل خبرات، فما إجمالي المبالغ المضافة للوعاء؟",
+        options: [
+          "<span class='num'>600,000</span> جنيه",
+          "<span class='num'>800,000</span> جنيه",
+          "<span class='num'>500,000</span> جنيه",
+          "<span class='num'>300,000</span> جنيه"
+        ],
+        correctIndex: 0,
+        explanation: "الأرباح الرأسمالية لبيع الأصل = 500,000 - 200,000 = 300,000 جنيه، ويُضاف إليها عائد نقل الخبرات 300,000 جنيه، فيكون الإجمالي 600,000 جنيه."
+      },
+      {
+        id: 10,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "وفقاً لأحكام المهن غير التجارية، كيف يتم تحديد الإيرادات والمصروفات عندما لا يقوم الممول بإمساك دفاتر وحسابات منتظمة؟",
+        options: [
+          "الإيرادات والمصروفات فعلياً",
+          "الإيرادات فعلياً والمصروفات <span class='num'>10%</span> حكمياً",
+          "الإيرادات حكمياً والمصروفات فعلياً",
+          "الإيرادات فعلياً والمصروفات <span class='num'>50%</span> حكمياً"
+        ],
+        correctIndex: 1,
+        explanation: "في حالة عدم إمساك دفاتر منتظمة في المهن الحرة، تُؤخذ الإيرادات فعلياً وتُخصم نسبة 10% حكمياً مقابل جميع التكاليف والمصروفات."
+      },
+      {
+        id: 11,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "محاسب قانوني بلغ إجمالي إيراده السنوي <span class='num'>50,000</span> جنيه، وخُصم منه <span class='num'>5,000</span> جنيه تكاليف، وسدد <span class='num'>12,000</span> جنيه تبرعات (<span class='num'>5,000</span> لوحدة حكومية، و<span class='num'>6,000</span> لجمعية خيرية، والباقي للفقراء)، وله خسارة سابقة <span class='num'>7,000</span> جنيه. ما صافي الإيراد الخاضع للضريبة؟",
+        options: [
+          "<span class='num'>45,000</span> جنيه",
+          "<span class='num'>28,500</span> جنيه",
+          "<span class='num'>35,500</span> جنيه",
+          "<span class='num'>34,000</span> جنيه"
+        ],
+        correctIndex: 2,
+        explanation: "التكاليف 5,000 = 10% (لا يمسك دفاتر، فلا تُخصم خسارة سابقة). صافي الإيراد = 50,000 - 5,000 = 45,000. يُخصم تبرع الحكومة بالكامل (5,000) + تبرع الجمعية بحد أقصى 10% من الصافي (4,500) = 9,500. الوعاء = 45,000 - 9,500 = 35,500 جنيه."
+      },
+      {
+        id: 12,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "محاسب قانوني يمسك دفاتر منتظمة، بلغ إجمالي إيراده السنوي <span class='num'>150,000</span> جنيه، وتكاليفه الفعلية <span class='num'>50,000</span> جنيه، ويسدد شهرياً <span class='num'>1,000</span> جنيه لجمعية خيرية، وله خسائر سابقة <span class='num'>14,000</span> جنيه. ما صافي الإيراد الذي يدخل وعاء الضريبة؟",
+        options: [
+          "<span class='num'>100,000</span> جنيه",
+          "<span class='num'>74,000</span> جنيه",
+          "<span class='num'>90,000</span> جنيه",
+          "<span class='num'>76,000</span> جنيه"
+        ],
+        correctIndex: 3,
+        explanation: "صافي الإيراد = 150,000 - 50,000 = 100,000. الحد الأقصى لتبرع الجمعيات = 10% × 100,000 = 10,000 (المدفوع 12,000 فنأخذ الأقل 10,000) + خسائر سابقة 14,000 (لوجود دفاتر منتظمة) = 24,000. الصافي الخاضع = 100,000 - 24,000 = 76,000 جنيه."
+      },
+      {
+        id: 13,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "ما حكم ترحيل خسائر نشاط المهن غير التجارية وفقاً لأحكام قانون الضريبة على الدخل؟",
+        options: [
+          "تُرحّل للأمام لخمس سنوات بدفاتر منتظمة فقط",
+          "تُرحّل للأمام لخمس سنوات سواء بدفاتر منتظمة أو بالتقدير",
+          "تُرحّل للخلف لخمس سنوات ثم للأمام",
+          "لا يجوز ترحيل الخسائر مطلقاً في المهن الحرة"
+        ],
+        correctIndex: 0,
+        explanation: "اشترط المشرع لترحيل خسائر المهن غير التجارية للأمام (بحد أقصى 5 سنوات) أن يكون الممول ممسكاً لدفاتر وحسابات منتظمة."
+      },
+      {
+        id: 14,
+        topic: "المهن غير التجارية (الحرة)",
+        question: "أي من الأسس المحاسبية التالية يُعتمد عليه في تحديد صافي الربح الضريبي لنشاط المهن غير التجارية وفقاً لأحكام الضريبة على الدخل؟",
+        options: [
+          "أساس الاستحقاق",
+          "الأساس النقدي",
+          "الأساس المختلط",
+          "أساس الجرد السنوي"
+        ],
+        correctIndex: 1,
+        explanation: "يُؤخذ بالأساس النقدي بالنسبة لإيرادات المهن غير التجارية، بينما يُؤخذ بأساس الاستحقاق لإيرادات النشاط التجاري والصناعي."
+      },
+      {
+        id: 15,
+        topic: "الثروة العقارية",
+        question: "ما نطاق إيرادات الثروة العقارية الخاضعة للضريبة على دخل الأشخاص الطبيعيين في ظل التعديلات المعمول بها؟",
+        options: [
+          "العقارات المبنية والأراضي الزراعية معاً",
+          "الأراضي الزراعية فقط",
+          "العقارات المبنية المؤجرة دون الأراضي الزراعية",
+          "العقارات السكنية التي يقيم بها الممول وأسرته"
+        ],
+        correctIndex: 2,
+        explanation: "تم قصر وعاء الثروة العقارية الخاضع لضريبة دخل الأشخاص الطبيعيين على إيرادات العقارات المبنية المؤجرة فقط دون الأراضي الزراعية."
+      },
+      {
+        id: 16,
+        topic: "الثروة العقارية",
+        question: "ما المعاملة الضريبية للعقارات المبنية المؤجرة بنظام الإيجار القديم (غير محدد المدة) وفقاً لأحكام الثروة العقارية؟",
+        options: [
+          "تخضع للضريبة بعد خصم <span class='num'>50%</span> مصروفات",
+          "تخضع بكامل القيمة الإيجارية السنوية",
+          "تخضع لضريبة قطعية <span class='num'>2.5%</span>",
+          "لا تخضع للضريبة على دخل الشخص الطبيعي"
+        ],
+        correctIndex: 3,
+        explanation: "العقارات المبنية المؤجرة وفقاً لقوانين إيجار الأماكن القديمة (غير محددة المدة) لا تخضع للضريبة على دخل الأشخاص الطبيعيين."
+      },
+      {
+        id: 17,
+        topic: "الثروة العقارية",
+        question: "يمتلك ممول عمارة من <span class='num'>5</span> طوابق، يسكن في طابق ويؤجر الباقي بعقود غير محددة المدة بإيجار شهري <span class='num'>150</span> جنيه، وضريبة المباني <span class='num'>800</span> جنيه. ما صافي إيراد الثروة العقارية السنوي؟",
+        options: [
+          "صفر جنيه",
+          "<span class='num'>3,600</span> جنيه",
+          "<span class='num'>7,200</span> جنيه",
+          "<span class='num'>2,800</span> جنيه"
+        ],
+        correctIndex: 0,
+        explanation: "الطابق الذي يسكنه الممول معفى، وباقي الطوابق مؤجرة إيجاراً قديماً (غير محدد المدة) فلا تخضع للضريبة، وبالتالي صافي الإيراد الخاضع = صفر."
+      },
+      {
+        id: 18,
+        topic: "الثروة العقارية",
+        question: "يمتلك شخص عمارة من <span class='num'>8</span> شقق: يسكن واحدة، ويؤجر <span class='num'>3</span> شقق إيجاراً قديماً بـ <span class='num'>400</span> جنيه شهرياً، و<span class='num'>2</span> محدد المدة بـ <span class='num'>4,000</span> جنيه شهرياً، و<span class='num'>2</span> مفروشة بـ <span class='num'>10,000</span> جنيه شهرياً. ما صافي إيراد الثروة العقارية السنوي؟",
+        options: [
+          "<span class='num'>336,000</span> جنيه",
+          "<span class='num'>168,000</span> جنيه",
+          "<span class='num'>180,000</span> جنيه",
+          "<span class='num'>157,200</span> جنيه"
+        ],
+        correctIndex: 1,
+        explanation: "محدد المدة: 2 × 4,000 × 12 × 50% = 48,000 جنيه. المفروش: 2 × 10,000 × 12 × 50% = 120,000 جنيه. الإجمالي = 48,000 + 120,000 = 168,000 جنيه (السكن والإيجار القديم لا يخضعان)."
+      },
+      {
+        id: 19,
+        topic: "الثروة العقارية",
+        question: "وفقاً لأحكام إيرادات الثروة العقارية، كيف يتم الأخذ بالإيرادات والمصروفات، وهل يمكن أن ينتج عنها خسارة تدخل الوعاء؟",
+        options: [
+          "إيرادات ومصروفات فعلياً وقد ينتج عنها أرباح أو خسائر",
+          "إيرادات حكمياً ومصروفات فعلياً وأرباح فقط",
+          "إيرادات فعلياً ومصروفات <span class='num'>50%</span> حكمياً وأرباح فقط",
+          "إيرادات ومصروفات حكمياً وقد ينتج عنها خسائر"
+        ],
+        correctIndex: 2,
+        explanation: "تُحدد إيرادات العقارات المؤجرة فعلياً وتُخصم نسبة 50% حكمياً مقابل جميع التكاليف والمصروفات، لذا ينتج عنها أرباح فقط."
+      },
+      {
+        id: 20,
+        topic: "الثروة العقارية",
+        question: "إذا كانت العقارات المبنية مؤجرة ضمن أصول منشأة فردية خاضعة للضريبة، فوفق أي وعاء تسري عليها الضريبة؟",
+        options: [
+          "إيرادات الثروة العقارية",
+          "إيرادات المهن غير التجارية",
+          "المرتبات وما في حكمها",
+          "إيرادات النشاط التجاري والصناعي"
+        ],
+        correctIndex: 3,
+        explanation: "العقارات المبنية (وكذلك الأراضي الزراعية) الداخلة ضمن أصول منشأة فردية تخضع إيراداتها لأحكام النشاط التجاري والصناعي."
+      },
+      {
+        id: 21,
+        topic: "التصرفات العقارية",
+        question: "ما النطاق الجغرافي لسريان ضريبة التصرفات العقارية، وما سعرها وطريقة احتسابها؟",
+        options: [
+          "داخل كردون المدن بسعر قطعي <span class='num'>2.5%</span> دون خصم مصروفات",
+          "في المدن والقرى بسعر تصاعدي بعد خصم <span class='num'>50%</span>",
+          "خارج كردون المدن بسعر قطعي <span class='num'>2.5%</span>",
+          "داخل كردون المدن بسعر <span class='num'>10%</span> على صافي الربح"
+        ],
+        correctIndex: 0,
+        explanation: "تُفرض ضريبة قطعية بسعر 2.5% وبغير أي تخفيض على إجمالي قيمة التصرف في العقارات المبنية أو الأراضي داخل كردون المدن دون القرى."
+      },
+      {
+        id: 22,
+        topic: "التصرفات العقارية",
+        question: "ما حكم تصرف الوارث في عقار آل إليه عن طريق الميراث إذا تم التصرف فيه بعد عام <span class='num'>2018</span>؟",
+        options: [
+          "يُعفى بشرط بيعه بحالته دون أي تعديل",
+          "يخضع لضريبة التصرفات العقارية بسعر <span class='num'>2.5%</span>",
+          "يخضع لضريبة النشاط التجاري والصناعي",
+          "يُعفى نهائياً في جميع الأحوال"
+        ],
+        correctIndex: 1,
+        explanation: "وفقاً للتعديلات منذ عام 2018، تخضع تصرفات الوارث في العقارات الموروثة لضريبة التصرفات العقارية 2.5% سواء بيعت بحالتها أو بعد تعديلها."
+      },
+      {
+        id: 23,
+        topic: "التصرفات العقارية",
+        question: "ما الفرق في المعاملة الضريبية بين الهبة للأصول أو الفروع أو الزوج وبين البيع للزوج أو الهبة لغيرهم؟",
+        options: [
+          "جميعها معفاة من ضريبة التصرفات العقارية",
+          "جميعها تخضع لضريبة التصرفات العقارية",
+          "هبة الأقارب والزوج معفاة والبيع للزوج أو هبة الغير خاضعة",
+          "البيع للزوج معفى والهبة للأبناء خاضعة"
+        ],
+        correctIndex: 2,
+        explanation: "تُعفى الهبة للأصول أو الفروع أو الزوج فقط، أما البيع للأقارب أو الزوج وكذلك الهبة لغير الأصول والفروع والزوج فتخضع للضريبة."
+      },
+      {
+        id: 24,
+        topic: "التصرفات العقارية",
+        question: "ما مدة تقرير حق الانتفاع أو التأجير التي تجعل التصرف العقاري خاضعاً لضريبة التصرفات العقارية؟",
+        options: [
+          "مدة <span class='num'>50</span> عاماً فأكثر",
+          "مدة تزيد على <span class='num'>25</span> عاماً",
+          "أي مدة تزيد على <span class='num'>10</span> سنوات",
+          "مدة تزيد على خمسين عاماً"
+        ],
+        correctIndex: 3,
+        explanation: "يخضع تقرير حق الانتفاع أو التأجير لضريبة التصرفات العقارية فقط إذا زادت مدته على خمسين عاماً (أما 50 سنة أو أقل فلا يخضع)."
+      },
+      {
+        id: 25,
+        topic: "التصرفات العقارية",
+        question: "في <span class='num'>2020/1/1</span> باع شخص داخل كردون المدينة: عقاراً مبنياً بـ <span class='num'>1,000,000</span> جنيه، وأرضاً <span class='num'>2,000</span> متر بسعر <span class='num'>25</span> جنيهاً للمتر، وعقاراً آل إليه بالميراث بـ <span class='num'>1,000,000</span> جنيه. ما الضريبة المستحقة؟",
+        options: [
+          "<span class='num'>51,250</span> جنيه",
+          "<span class='num'>26,250</span> جنيه",
+          "<span class='num'>50,000</span> جنيه",
+          "<span class='num'>175,000</span> جنيه"
+        ],
+        correctIndex: 0,
+        explanation: "قيمة التصرفات الخاضعة = 1,000,000 (العقار) + (2,000 × 25 = 50,000 للأرض) + 1,000,000 (عقار الميراث) = 2,050,000 جنيه. الضريبة = 2,050,000 × 2.5% = 51,250 جنيه."
+      },
+      {
+        id: 26,
+        topic: "التصرفات العقارية",
+        question: "يمتلك شخص أرضاً داخل كردون المنصورة: باع نصفها بـ <span class='num'>600,000</span> جنيه، ونُزعت ملكية النصف الآخر للمنفعة العامة مقابل <span class='num'>250,000</span> جنيه. ما قيمة الضريبة المستحقة؟",
+        options: [
+          "<span class='num'>21,250</span> جنيه",
+          "<span class='num'>15,000</span> جنيه",
+          "<span class='num'>6,250</span> جنيه",
+          "صفر جنيه"
+        ],
+        correctIndex: 1,
+        explanation: "ضريبة بيع النصف الأول = 600,000 × 2.5% = 15,000 جنيه، أما نزع الملكية للمنفعة العامة فهو تصرف لا إرادي معفى من الضريبة."
+      },
+      {
+        id: 27,
+        topic: "التصرفات العقارية",
+        question: "باع شخص عقاراً وأرضاً خارج كردون المدينة، وحصل على تعويض عن نزع ملكية عقار للمنفعة العامة. ما الضريبة المستحقة على هذه التصرفات؟",
+        options: [
+          "<span class='num'>25,000</span> جنيه",
+          "<span class='num'>12,500</span> جنيه",
+          "صفر جنيه",
+          "<span class='num'>150,000</span> جنيه"
+        ],
+        correctIndex: 2,
+        explanation: "العقارات والأراضي الواقعة خارج كردون المدن وكذلك التعويض عن نزع الملكية للمنفعة العامة لا تخضع لضريبة التصرفات العقارية."
+      },
+      {
+        id: 28,
+        topic: "التصرفات العقارية",
+        question: "قرر شخص حق انتفاع لمدة <span class='num'>40</span> عاماً على عقار بـ <span class='num'>400,000</span> جنيه، وحصل على <span class='num'>200,000</span> جنيه تعويض نزع ملكية للمنفعة العامة، وقدّم عقاراً بـ <span class='num'>800,000</span> جنيه كحصة عينية بأسهم اسمية في مساهمة. ما الضريبة؟",
+        options: [
+          "<span class='num'>35,000</span> جنيه",
+          "<span class='num'>20,000</span> جنيه",
+          "<span class='num'>10,000</span> جنيه",
+          "صفر جنيه"
+        ],
+        correctIndex: 3,
+        explanation: "حق الانتفاع لمدة 40 سنة (أقل من 50 سنة) معفى، ونزع الملكية للمنفعة العامة معفى، وتقديم حصة عينية مقابل أسهم اسمية في شركة مساهمة معفى؛ فالإجمالي صفر."
+      },
+      {
+        id: 29,
+        topic: "تحديد الوعاء وحساب الضريبة",
+        question: "ما الشرط اللازم لخصم الضريبة العقارية المسددة خلال السنة من الضريبة المستحقة على الدخل؟",
+        options: [
+          "ألا تزيد عن مساهمة الثروة العقارية في الضريبة المستحقة",
+          "تُخصم بالكامل أياً كانت قيمتها",
+          "تُخصم بحد أقصى <span class='num'>10%</span> من صافي الدخل الكلي",
+          "تُخصم من وعاء المرتبات وما في حكمها أولاً"
+        ],
+        correctIndex: 0,
+        explanation: "تُخصم الضريبة العقارية المدفوعة فعلاً من الضريبة المستحقة بشرط ألا تزيد عن نصيب أو مساهمة إيرادات الثروة العقارية في الضريبة المستحقة."
+      },
+      {
+        id: 30,
+        topic: "تحديد الوعاء وحساب الضريبة",
+        question: "ممول صافي دخله <span class='num'>100,000</span> جنيه منها <span class='num'>10,000</span> جنيه ثروة عقارية، والضريبة المستحقة <span class='num'>9,750</span> جنيه، وسدد ضريبة عقارية <span class='num'>1,500</span> جنيه ومبالغ تحت حساب الضريبة <span class='num'>3,000</span> جنيه. ما الضريبة واجبة السداد؟",
+        options: [
+          "<span class='num'>5,250</span> جنيه",
+          "<span class='num'>5,775</span> جنيه",
+          "<span class='num'>6,750</span> جنيه",
+          "<span class='num'>8,775</span> جنيه"
+        ],
+        correctIndex: 1,
+        explanation: "نسبة الثروة العقارية = 10,000 ÷ 100,000 = 10%. مساهمتها في الضريبة = 9,750 × 10% = 975 جنيه (أقل من المدفوع 1,500). الضريبة واجبة السداد = 9,750 - 3,000 - 975 = 5,775 جنيه."
+      },
+      {
+        id: 31,
+        topic: "تحديد الوعاء وحساب الضريبة",
+        question: "ممول صافي دخله <span class='num'>70,000</span> جنيه منها <span class='num'>7,000</span> جنيه ثروة عقارية، والضريبة المستحقة <span class='num'>3,750</span> جنيه، وسدد ضريبة عقارية <span class='num'>500</span> جنيه ومبالغ محجوزة تحت الحساب <span class='num'>400</span> جنيه. ما الضريبة واجبة السداد؟",
+        options: [
+          "<span class='num'>2,850</span> جنيه",
+          "<span class='num'>3,350</span> جنيه",
+          "<span class='num'>2,975</span> جنيه",
+          "<span class='num'>3,750</span> جنيه"
+        ],
+        correctIndex: 2,
+        explanation: "نسبة الثروة العقارية = 7,000 ÷ 70,000 = 10%. مساهمتها = 3,750 × 10% = 375 جنيه (نختار الأقل 375). واجبة السداد = 3,750 - 400 - 375 = 2,975 جنيه."
+      },
+      {
+        id: 32,
+        topic: "تحديد الوعاء وحساب الضريبة",
+        question: "ممول صافي دخله <span class='num'>55,000</span> جنيه منها <span class='num'>11,000</span> جنيه ثروة عقارية، والضريبة المستحقة <span class='num'>1,500</span> جنيه، وسدد ضريبة عقارية <span class='num'>600</span> جنيه ومبالغ تحت الحساب <span class='num'>400</span> جنيه. ما الضريبة واجبة السداد؟",
+        options: [
+          "<span class='num'>500</span> جنيه",
+          "<span class='num'>1,100</span> جنيه",
+          "<span class='num'>900</span> جنيه",
+          "<span class='num'>800</span> جنيه"
+        ],
+        correctIndex: 3,
+        explanation: "نسبة الثروة العقارية = 11,000 ÷ 55,000 = 20%. مساهمتها = 1,500 × 20% = 300 جنيه (أقل من 600). واجبة السداد = 1,500 - 400 - 300 = 800 جنيه."
+      },
+      {
+        id: 33,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "ممول بلغ صافي دخله في عام <span class='num'>2020</span>: مرتبات <span class='num'>30,000</span> جنيه، وخسائر مهن غير تجارية <span class='num'>(10,000)</span>، وخسائر نشاط تجاري <span class='num'>(10,000)</span>، وخسائر ثروة عقارية <span class='num'>(10,000)</span>. ما مجموع صافي الدخل الخاضع للضريبة؟",
+        options: [
+          "<span class='num'>30,000</span> جنيه",
+          "صفر جنيه",
+          "<span class='num'>10,000</span> جنيه",
+          "<span class='num'>20,000</span> جنيه"
+        ],
+        correctIndex: 0,
+        explanation: "وعاء المرتبات لا يُغطي خسائر الأنشطة الأخرى؛ وبما أن باقي الأنشطة حققت خسائر، فإن مجموع صافي الدخل الخاضع للضريبة يساوي المرتبات فقط (30,000 جنيه)."
+      },
+      {
+        id: 34,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "في عام <span class='num'>2019</span>: مرتبات <span class='num'>8,000</span>، تجاري وصناعي <span class='num'>10,000</span>، مهن حرة <span class='num'>(16,000)</span>، ثروة عقارية <span class='num'>4,000</span>. ما مجموع صافي الدخل لعام <span class='num'>2019</span> وما الخسارة المرحلة للمهن الحرة لعام <span class='num'>2020</span>؟",
+        options: [
+          "الدخل <span class='num'>6,000</span> والمرحلة صفر",
+          "الدخل <span class='num'>8,000</span> والمرحلة <span class='num'>2,000</span> جنيه",
+          "الدخل صفر والمرحلة <span class='num'>16,000</span> جنيه",
+          "الدخل <span class='num'>8,000</span> والمرحلة <span class='num'>6,000</span> جنيه"
+        ],
+        correctIndex: 1,
+        explanation: "أرباح التجاري (10,000) + الثروة العقارية (4,000) = 14,000 تغطي جزءاً من خسارة المهن الحرة (16,000)، فيتبقى خسارة (2,000) تُرحّل لعام 2020، ويبقى وعاء 2019 هو المرتبات 8,000 جنيه."
+      },
+      {
+        id: 35,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "امتداداً للسؤال السابق إذا كانت إيرادات عام <span class='num'>2020</span>: مرتبات <span class='num'>9,000</span>، تجاري وصناعي <span class='num'>7,000</span>، مهن حرة <span class='num'>10,000</span>، ثروة عقارية <span class='num'>5,000</span> (مع وجود خسارة مرحلة <span class='num'>2,000</span> للمهن الحرة)، فما مجموع صافي الدخل لعام <span class='num'>2020</span>؟",
+        options: [
+          "<span class='num'>31,000</span> جنيه",
+          "<span class='num'>27,000</span> جنيه",
+          "<span class='num'>29,000</span> جنيه",
+          "<span class='num'>21,000</span> جنيه"
+        ],
+        correctIndex: 2,
+        explanation: "تُخصم الخسارة المرحلة (2,000) من أرباح المهن الحرة (10,000) لتصبح 8,000. مجموع الدخل = 9,000 + 7,000 + 8,000 + 5,000 = 29,000 جنيه."
+      },
+      {
+        id: 36,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "في عام <span class='num'>2023</span>: مرتبات <span class='num'>15,000</span>، تجاري وصناعي <span class='num'>5,000</span>، مهن حرة <span class='num'>6,000</span>، ثروة عقارية <span class='num'>(20,000)</span>. ما صافي الدخل الخاضع للضريبة لعام <span class='num'>2023</span>؟",
+        options: [
+          "<span class='num'>6,000</span> جنيه",
+          "<span class='num'>26,000</span> جنيه",
+          "<span class='num'>11,000</span> جنيه",
+          "<span class='num'>15,000</span> جنيه"
+        ],
+        correctIndex: 3,
+        explanation: "أرباح التجاري (5,000) + المهن الحرة (6,000) = 11,000 تُستنفد في تغطية خسارة الثروة العقارية (20,000)، والمتبقي (9,000) لا يُرحّل، ويبقى الوعاء هو المرتبات 15,000 جنيه."
+      },
+      {
+        id: 37,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "امتداداً للسؤال السابق إذا كانت إيرادات عام <span class='num'>2024</span>: مرتبات <span class='num'>10,000</span>، تجاري وصناعي <span class='num'>6,000</span>، مهن حرة <span class='num'>4,000</span>، ثروة عقارية <span class='num'>8,000</span>، فما صافي الدخل الخاضع للضريبة لعام <span class='num'>2024</span>؟",
+        options: [
+          "<span class='num'>28,000</span> جنيه",
+          "<span class='num'>19,000</span> جنيه",
+          "<span class='num'>20,000</span> جنيه",
+          "<span class='num'>23,000</span> جنيه"
+        ],
+        correctIndex: 0,
+        explanation: "خسارة الثروة العقارية المتبقية من 2023 لا تُرحّل للسنوات التالية، لذا يُجمع دخل 2024 بالكامل: 10,000 + 6,000 + 4,000 + 8,000 = 28,000 جنيه."
+      },
+      {
+        id: 38,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "في عام <span class='num'>2024</span>: مرتبات <span class='num'>84,000</span>، تجاري وصناعي <span class='num'>(90,000)</span>، مهن حرة <span class='num'>(30,000)</span>، ثروة عقارية <span class='num'>60,000</span>. ما الخسارة المرحلة للأمام المرتبطة بالنشاط التجاري والصناعي؟",
+        options: [
+          "<span class='num'>60,000</span> جنيه",
+          "<span class='num'>45,000</span> جنيه",
+          "<span class='num'>90,000</span> جنيه",
+          "<span class='num'>15,000</span> جنيه"
+        ],
+        correctIndex: 1,
+        explanation: "إجمالي الخسائر = 90,000 + 30,000 = 120,000، تغطي منها الثروة العقارية 60,000 فيتبقى خسارة 60,000 تُوزع بنسبة الخسائر (3 : 1)، نصيب التجاري = 60,000 × (3 ÷ 4) = 45,000 جنيه."
+      },
+      {
+        id: 39,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "في عام <span class='num'>2020</span>: مرتبات <span class='num'>18,000</span>، تجاري وصناعي <span class='num'>(20,000)</span>، مهن حرة <span class='num'>9,000</span>، ثروة عقارية <span class='num'>(10,000)</span>. إذا توزعت الخسارة المتبقية <span class='num'>(21,000)</span> بنسبة <span class='num'>2:1</span> بين التجاري والثروة العقارية، فما الخسارة المرحلة للتجاري؟",
+        options: [
+          "<span class='num'>7,000</span> جنيه",
+          "<span class='num'>21,000</span> جنيه",
+          "<span class='num'>14,000</span> جنيه",
+          "<span class='num'>20,000</span> جنيه"
+        ],
+        correctIndex: 2,
+        explanation: "نصيب النشاط التجاري من الخسارة المتبقية = 21,000 × (2 ÷ 3) = 14,000 جنيه تُرحّل للأمام، بينما نصيب الثروة العقارية (7,000) لا يُرحّل."
+      },
+      {
+        id: 40,
+        topic: "تحديد الوعاء وترحيل الخسائر",
+        question: "امتداداً للسؤال السابق إذا كانت بيانات عام <span class='num'>2021</span>: مرتبات <span class='num'>20,000</span>، تجاري <span class='num'>(4,000)</span>، مهن حرة <span class='num'>(10,000)</span>، ثروة عقارية <span class='num'>6,000</span>، وتبقّت خسارة عام <span class='num'>2021</span> قدرها <span class='num'>(8,000)</span> مع خسارة <span class='num'>2020</span> المرحلة (<span class='num'>14,000</span>)، فما الخسائر المرحلة لعام <span class='num'>2022</span>؟",
+        options: [
+          "<span class='num'>8,000</span> جنيه",
+          "<span class='num'>14,000</span> جنيه",
+          "<span class='num'>28,000</span> جنيه",
+          "<span class='num'>22,000</span> جنيه"
+        ],
+        correctIndex: 3,
+        explanation: "إجمالي الخسائر المرحلة لعام 2022 = خسارة التجاري المتبقية من 2020 (14,000) + الخسارة المتبقية من عام 2021 (8,000) = 22,000 جنيه."
+      }
+    ];
+
+    // حالة التطبيق (State)
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(questionsData.length).fill(null);
+    let gradingMode = 'instant'; // 'instant' or 'end'
+    let studentName = '';
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let isSubmitted = false;
+
+    // عناصر الواجهة
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const examHeaderControls = document.getElementById('exam-header-controls');
+    const progressBarContainer = document.getElementById('progress-bar-container');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    const navCounter = document.getElementById('nav-counter');
+    const timerBadge = document.getElementById('timer-badge');
+
+    // اختيار وضع التصحيح
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.remove('border-brand-600', 'bg-brand-50/60', 'active-mode');
+          b.classList.add('border-slate-200', 'bg-white');
+          b.querySelector('span:last-child').className = 'w-4 h-4 rounded-full border-2 border-slate-300 inline-block';
+        });
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-brand-600', 'bg-brand-50/60', 'active-mode');
+        btn.querySelector('span:last-child').className = 'w-4 h-4 rounded-full bg-brand-600 inline-block';
+        gradingMode = btn.dataset.mode;
+      });
+    });
+
+    // بدء الامتحان
+    document.getElementById('start-exam-btn').addEventListener('click', () => {
+      studentName = document.getElementById('student-name').value.trim();
+      startScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      examHeaderControls.classList.remove('hidden');
+      examHeaderControls.classList.add('flex');
+      progressBarContainer.classList.remove('hidden');
+
+      startTimer();
+      renderQuestion(0);
+    });
+
+    // تشغيل المؤقت
+    function startTimer() {
+      clearInterval(timerInterval);
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      timerBadge.textContent = formatTime(elapsedSeconds);
+    }
+
+    // عرض السؤال الحالي
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = questionsData[index];
+      const selected = userAnswers[index];
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      // تحديث الرأس وشريط التقدم
+      navCounter.textContent = `${index + 1} / ${questionsData.length}`;
+      const progressPct = ((index + 1) / questionsData.length) * 100;
+      progressBarFill.style.width = `${progressPct}%`;
+
+      document.getElementById('question-topic-badge').textContent = q.topic;
+      document.getElementById('question-number-label').textContent = `سؤال ${index + 1} من ${questionsData.length}`;
+      document.getElementById('question-text').innerHTML = q.question;
+
+      // بناء الاختيارات
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let baseClasses = 'w-full text-right p-4 rounded-2xl border-2 transition flex items-center gap-3.5 active:scale-[0.99] ';
+        let badgeClasses = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+
+        if (selected === null) {
+          baseClasses += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 text-slate-800';
+          badgeClasses += 'bg-slate-100 text-slate-700';
+        } else if (gradingMode === 'instant') {
+          // في وضع التصحيح الفوري نُظهر الصح والخطأ فوراً
+          if (optIdx === q.correctIndex) {
+            baseClasses += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+            badgeClasses += 'bg-emerald-600 text-white';
+          } else if (optIdx === selected) {
+            baseClasses += 'border-rose-500 bg-rose-50 text-rose-950 font-bold';
+            badgeClasses += 'bg-rose-600 text-white';
+          } else {
+            baseClasses += 'border-slate-200 bg-slate-50/60 text-slate-400';
+            badgeClasses += 'bg-slate-100 text-slate-400';
+          }
+        } else {
+          // في وضع التصحيح النهائي نميّز الاختيار المحدد فقط
+          if (optIdx === selected) {
+            baseClasses += 'border-brand-600 bg-brand-50 text-brand-950 font-bold';
+            badgeClasses += 'bg-brand-600 text-white';
+          } else {
+            baseClasses += 'border-slate-200 bg-white hover:border-slate-300 text-slate-800';
+            badgeClasses += 'bg-slate-100 text-slate-700';
+          }
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letters[optIdx]}</span>
+          <span class="text-sm sm:text-base leading-snug flex-1">${opt}</span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(optIdx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // صندوق الشرح الفوري
+      const feedbackBox = document.getElementById('instant-feedback-box');
+      if (gradingMode === 'instant' && selected !== null) {
+        const isCorrect = selected === q.correctIndex;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+        feedbackBox.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'border-emerald-200' : 'border-rose-200');
+
+        const titleEl = document.getElementById('feedback-title');
+        titleEl.textContent = isCorrect ? 'إجابة صحيحة! أحسنت' : 'إجابة غير صحيحة';
+        titleEl.className = `font-extrabold mb-1 ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        document.getElementById('feedback-explanation').innerHTML = q.explanation;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // تحديث أزرار السابق / التالي / تسليم
+      document.getElementById('prev-btn').disabled = index === 0;
+      const nextBtn = document.getElementById('next-btn');
+      const finishBtn = document.getElementById('finish-btn');
+
+      if (index === questionsData.length - 1) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishBtn.classList.add('hidden');
+      }
+    }
+
+    // عند اختيار إجابة
+    function handleSelectOption(optIdx) {
+      // في وضع التصحيح الفوري نمنع تغيير الإجابة بعد كشف الحل
+      if (gradingMode === 'instant' && userAnswers[currentQuestionIndex] !== null) {
+        return;
+      }
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestion(currentQuestionIndex);
+    }
+
+    // التنقل بين الأسئلة
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1);
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (currentQuestionIndex < questionsData.length - 1) renderQuestion(currentQuestionIndex + 1);
+    });
+
+    // فتح وإغلاق خريطة الأسئلة
+    const navModal = document.getElementById('nav-modal');
+    document.getElementById('open-nav-btn').addEventListener('click', () => {
+      buildQuestionGrid();
+      navModal.classList.remove('hidden');
+    });
+
+    document.getElementById('close-nav-btn').addEventListener('click', () => {
+      navModal.classList.add('hidden');
+    });
+
+    function buildQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      questionsData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        let cls = 'h-10 rounded-xl font-bold text-xs border transition num ';
+        if (idx === currentQuestionIndex) {
+          cls += 'bg-brand-600 text-white border-brand-600 shadow-sm';
+        } else if (userAnswers[idx] !== null) {
+          cls += 'bg-emerald-50 text-emerald-800 border-emerald-300';
+        } else {
+          cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          navModal.classList.add('hidden');
+          renderQuestion(idx);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // تأكيد التسليم
+    const confirmModal = document.getElementById('confirm-modal');
+    function openConfirmSubmit() {
+      navModal.classList.add('hidden');
+      const unansweredCount = userAnswers.filter(a => a === null).length;
+      const confirmText = document.getElementById('confirm-modal-text');
+      if (unansweredCount > 0) {
+        confirmText.innerHTML = `تنبيه: يوجد لديك <span class="font-extrabold text-rose-600">${unansweredCount}</span> سؤال لم تقم بالإجابة عنه بعد. هل تريد التسليم على أي حال؟`;
+      } else {
+        confirmText.textContent = 'لقد أجبت على جميع الأسئلة (٤٠/٤٠). هل أنت مستعد لعرض نتيجتك النهائية؟';
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    document.getElementById('finish-btn').addEventListener('click', openConfirmSubmit);
+    document.getElementById('modal-submit-btn').addEventListener('click', openConfirmSubmit);
+
+    document.getElementById('cancel-submit-btn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+
+    document.getElementById('confirm-submit-btn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      finishExam();
+    });
+
+    // حساب وعرض النتيجة النهائية
+    function finishExam() {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      quizScreen.classList.add('hidden');
+      examHeaderControls.classList.add('hidden');
+      progressBarContainer.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      let correctCount = 0;
+      questionsData.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) correctCount++;
+      });
+
+      const wrongCount = questionsData.length - correctCount;
+      const pct = Math.round((correctCount / questionsData.length) * 100);
+
+      document.getElementById('score-fraction').textContent = `${correctCount} / ${questionsData.length}`;
+      document.getElementById('score-percentage').textContent = `${pct}%`;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-time').textContent = formatTime(elapsedSeconds);
+
+      const titleEl = document.getElementById('result-student-title');
+      titleEl.textContent = studentName ? `نتيجة الطالب: ${studentName}` : 'نتيجتك النهائية في الامتحان';
+
+      const badgeEl = document.getElementById('result-badge');
+      const msgEl = document.getElementById('result-message');
+
+      if (pct >= 85) {
+        badgeEl.textContent = 'تقدير امتياز 🌟';
+        badgeEl.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-3 bg-emerald-100 text-emerald-800';
+        msgEl.textContent = 'ممتاز جداً! إلمام قوي بالقواعد الضريبية والتمارين التطبيقية.';
+      } else if (pct >= 75) {
+        badgeEl.textContent = 'تقدير جيد جداً 👏';
+        badgeEl.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-3 bg-brand-100 text-brand-800';
+        msgEl.textContent = 'أداء جيد جداً! راجع الأخطاء القليلة بالأسفل لتصل للدرجة النهائية.';
+      } else if (pct >= 50) {
+        badgeEl.textContent = 'تقدير مقبول 👍';
+        badgeEl.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-3 bg-amber-100 text-amber-800';
+        msgEl.textContent = 'نجحت في اجتياز الاختبار، ويُنصح بمراجعة شرح الأسئلة الخاطئة لتثبيت القواعد.';
+      } else {
+        badgeEl.textContent = 'يحتاج إلى مراجعة 📚';
+        badgeEl.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-3 bg-rose-100 text-rose-800';
+        msgEl.textContent = 'لا تقلق، راجع شرح كل سؤال بالأسفل ثم أعد المحاولة مرة أخرى.';
+      }
+
+      renderReviewList('all');
+    }
+
+    // عرض قائمة مراجعة الإجابات
+    function renderReviewList(filter) {
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = '';
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      questionsData.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correctIndex;
+
+        if (filter === 'wrong' && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+
+        const userText = userAns !== null
+          ? `(${letters[userAns]}) ${q.options[userAns]}`
+          : 'لم يتم اختيار إجابة';
+        const correctText = `(${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-slate-500">سؤال ${idx + 1} • ${q.topic}</span>
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${isCorrect ? 'صحيح ✓' : 'خطأ ✕'}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-3 leading-relaxed">${q.question}</p>
+          <div class="space-y-1.5 text-xs mb-3">
+            <div class="p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
+              <span class="font-extrabold">إجابتك:</span> ${userText}
+            </div>
+            ${!isCorrect ? `
+              <div class="p-2.5 rounded-xl bg-emerald-100/80 text-emerald-950">
+                <span class="font-extrabold">الإجابة الصحيحة:</span> ${correctText}
+              </div>
+            ` : ''}
+          </div>
+          <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-slate-200/70 leading-relaxed">
+            <span class="font-extrabold text-slate-800">التوضيح:</span> ${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      if (reviewList.innerHTML === '') {
+        reviewList.innerHTML = '<p class="text-center text-sm font-bold text-emerald-700 py-6">ممتاز! لا توجد أي إجابات خاطئة لعرضها.</p>';
+      }
+    }
+
+    // أزرار فلترة المراجعة
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold';
+        renderReviewList(btn.dataset.filter);
+      });
+    });
+
+    // نسخ النتيجة لمشاركتها عبر واتساب
+    document.getElementById('copy-result-btn').addEventListener('click', () => {
+      const correctCount = questionsData.filter((q, idx) => userAnswers[idx] === q.correctIndex).length;
+      const pct = Math.round((correctCount / questionsData.length) * 100);
+      const namePart = studentName ? `الطالب: ${studentName}\n` : '';
+      const summary = `📊 نتيجة امتحان المحاسبة الضريبية (الجزء الثاني)\n${namePart}الدرجة: ${correctCount} من ${questionsData.length} (${pct}%)\nالوقت المستغرق: ${formatTime(elapsedSeconds)}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    });
+
+    // إعادة الامتحان
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      userAnswers = new Array(questionsData.length).fill(null);
+      currentQuestionIndex = 0;
+      isSubmitted = false;
+      resultScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
